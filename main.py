@@ -525,5 +525,15 @@ def clear_circuit(state: State) -> Page:
     state.message = ""
     return index(state)
 
+set_website_title("Circuit Calculator")
+set_site_information(
+    author="Kareem Eljazzar",
+    description="Add your circuit values, find the results, and create a new one!",
+    sources="Thanks to my highschool physics teacher that inspired me ",
+    planning=["project_planning_doc1.pdf", "project_planning_doc2.pdf" , "LLM_conversation.pdf"],
+    links=["https://coolkareem.github.io/circuit-calculator/"]
+)
+hide_debug_information()
+set_website_framed(False)
 
 start_server(State([], [], "series", "series", 0.0, 0.0, [], [], ""))
