@@ -27,6 +27,15 @@ class State:
 
 
 def sum_series_resistors(nums: list[int]) -> int:
+    """
+    Find the total resistance of resistors wired in series.
+
+    Args:
+        nums: The resistance values, in ohms.
+
+    Returns:
+        The sum of all the resistance values.
+    """
     total = 0
     for num in nums:
         total = total + num
@@ -34,6 +43,18 @@ def sum_series_resistors(nums: list[int]) -> int:
 
 
 def sum_parallel_resistors(nums: list[int]) -> float:
+    """
+    Find the total resistance of resistors wired in parallel.
+
+    Takes the reciprocal of each value, adds them up, then takes the
+    reciprocal of that sum.
+
+    Args:
+        nums: The resistance values, in ohms (each must be nonzero).
+
+    Returns:
+        The equivalent parallel resistance.
+    """
     new_list = []
     for num in nums:
         new_list.append(1 / num)
@@ -45,6 +66,20 @@ def sum_parallel_resistors(nums: list[int]) -> float:
 
 
 def series_resistors(resistors: list[Resistor], input_mode: str) -> list[Resistor]:
+    """
+    Build a new series set of resistors with the same total resistance.
+
+    The total of the original resistors is found using input_mode, then
+    split randomly across the same number of new resistors so that they
+    add up (in series) to that total.
+
+    Args:
+        resistors: The original resistors.
+        input_mode: How the original resistors are wired, "series" or "parallel".
+
+    Returns:
+        A list of new Resistors, or an empty list if there were no resistors.
+    """
     if len(resistors) == 0:
         return []
 
@@ -70,6 +105,20 @@ def series_resistors(resistors: list[Resistor], input_mode: str) -> list[Resisto
 
 
 def parallel_resistors(resistors: list[Resistor], input_mode: str) -> list[Resistor]:
+    """
+    Build a new parallel set of resistors with the same total resistance.
+
+    The total of the original resistors is found using input_mode. Each new
+    resistor gets the same value (total * number of resistors), so that
+    wired in parallel they equal that total.
+
+    Args:
+        resistors: The original resistors.
+        input_mode: How the original resistors are wired, "series" or "parallel".
+
+    Returns:
+        A list of new Resistors, or an empty list if there were no resistors.
+    """
     if len(resistors) == 0:
         return []
 
@@ -92,6 +141,15 @@ def parallel_resistors(resistors: list[Resistor], input_mode: str) -> list[Resis
 
 
 def sum_parallel_capacitors(nums: list[int]) -> int:
+    """
+    Find the total capacitance of capacitors wired in parallel.
+
+    Args:
+        nums: The capacitance values, in micro farads.
+
+    Returns:
+        The sum of all the capacitance values.
+    """
     total = 0
     for num in nums:
         total = total + num
@@ -99,6 +157,18 @@ def sum_parallel_capacitors(nums: list[int]) -> int:
 
 
 def sum_series_capacitors(nums: list[int]) -> float:
+    """
+    Find the total capacitance of capacitors wired in series.
+
+    Takes the reciprocal of each value, adds them up, then takes the
+    reciprocal of that sum.
+
+    Args:
+        nums: The capacitance values, in micro farads (each must be nonzero).
+
+    Returns:
+        The equivalent series capacitance.
+    """
     new_list = []
     for num in nums:
         new_list.append(1 / num)
@@ -110,6 +180,20 @@ def sum_series_capacitors(nums: list[int]) -> float:
 
 
 def series_capacitors(capacitors: list[Capacitor], input_mode: str) -> list[Capacitor]:
+    """
+    Build a new series set of capacitors with the same total capacitance.
+
+    The total of the original capacitors is found using input_mode. Each new
+    capacitor gets the same value (total * number of capacitors), so that
+    wired in series they equal that total.
+
+    Args:
+        capacitors: The original capacitors.
+        input_mode: How the original capacitors are wired, "series" or "parallel".
+
+    Returns:
+        A list of new Capacitors, or an empty list if there were no capacitors.
+    """
     if len(capacitors) == 0:
         return []
 
@@ -132,6 +216,20 @@ def series_capacitors(capacitors: list[Capacitor], input_mode: str) -> list[Capa
 
 
 def parallel_capacitors(capacitors: list[Capacitor], input_mode: str) -> list[Capacitor]:
+    """
+    Build a new parallel set of capacitors with the same total capacitance.
+
+    The total of the original capacitors is found using input_mode, then
+    split randomly across the same number of new capacitors so that they
+    add up (in parallel) to that total.
+
+    Args:
+        capacitors: The original capacitors.
+        input_mode: How the original capacitors are wired, "series" or "parallel".
+
+    Returns:
+        A list of new Capacitors, or an empty list if there were no capacitors.
+    """
     if len(capacitors) == 0:
         return []
 
@@ -158,6 +256,16 @@ def parallel_capacitors(capacitors: list[Capacitor], input_mode: str) -> list[Ca
 
 @route
 def index(state: State) -> Page:
+    """
+    Show the home page with links to the resistor, capacitor, and results pages
+    and a button to clear everything.
+
+    Args:
+        state: The current state of the site.
+
+    Returns:
+        The home page.
+    """
     return Page(state, [
         "Circuit Calculator:",
         "Add resistors and capacitors, see to total resistance and capacitence, then build a new circuit!",
@@ -170,6 +278,16 @@ def index(state: State) -> Page:
 
 @route
 def resistor_page(state: State) -> Page:
+    """
+    Show the resistor page, where the user can add resistors, choose series or
+    parallel, and remove resistors that were already added.
+
+    Args:
+        state: The current state of the site.
+
+    Returns:
+        The resistor page.
+    """
     content = [
         "Resistors",
         state.message,
@@ -189,6 +307,18 @@ def resistor_page(state: State) -> Page:
 
 @route
 def add_resistor(state: State, value: str, mode: str) -> Page:
+    """
+    Add a resistor to the state if the input is a whole number greater than 0.
+    Otherwise, set an error message. The chosen mode is saved either way.
+
+    Args:
+        state: The current state of the site.
+        value: The text the user typed for the resistance.
+        mode: The selected wiring mode, "series" or "parallel".
+
+    Returns:
+        The resistor page.
+    """
     state.resistor_mode = mode
     if value.isdigit() and int(value) > 0:
         state.resistors.append(Resistor(int(value)))
@@ -200,12 +330,32 @@ def add_resistor(state: State, value: str, mode: str) -> Page:
 
 @route
 def remove_resistor(state: State, position: int) -> Page:
+    """
+    Remove the resistor at the given position from the state.
+
+    Args:
+        state: The current state of the site.
+        position: The index of the resistor to remove.
+
+    Returns:
+        The resistor page.
+    """
     state.resistors.pop(position)
     return resistor_page(state)
 
 
 @route
 def capacitor_page(state: State) -> Page:
+    """
+    Show the capacitor page, where the user can add capacitors, choose series
+    or parallel, and remove capacitors that were already added.
+
+    Args:
+        state: The current state of the site.
+
+    Returns:
+        The capacitor page.
+    """
     content = [
         "Capacitors",
         state.message,
@@ -225,6 +375,18 @@ def capacitor_page(state: State) -> Page:
 
 @route
 def add_capacitor(state: State, value: str, mode: str) -> Page:
+    """
+    Add a capacitor to the state if the input is a whole number greater than 0.
+    Otherwise, set an error message. The chosen mode is saved either way.
+
+    Args:
+        state: The current state of the site.
+        value: The text the user typed for the capacitance.
+        mode: The selected wiring mode, "series" or "parallel".
+
+    Returns:
+        The capacitor page.
+    """
     state.capacitor_mode = mode
     if value.isdigit() and int(value) > 0:
         state.capacitors.append(Capacitor(int(value)))
@@ -236,12 +398,33 @@ def add_capacitor(state: State, value: str, mode: str) -> Page:
 
 @route
 def remove_capacitor(state: State, position: int) -> Page:
+    """
+    Remove the capacitor at the given position from the state.
+
+    Args:
+        state: The current state of the site.
+        position: The index of the capacitor to remove.
+
+    Returns:
+        The capacitor page.
+    """
     state.capacitors.pop(position)
     return capacitor_page(state)
 
 
 @route
 def results_page(state: State) -> Page:
+    """
+    Calculate the total resistance and total capacitance using each one's
+    chosen wiring mode, save them in the state, and show them. A total is 0
+    if there are no parts of that type.
+
+    Args:
+        state: The current state of the site.
+
+    Returns:
+        The results page.
+    """
     r_values = []
     for r in state.resistors:
         r_values.append(r.resistance)
@@ -275,6 +458,16 @@ def results_page(state: State) -> Page:
 
 @route
 def convert_page(state: State) -> Page:
+    """
+    Show the page for building an equivalent circuit, with a series/parallel
+    choice and the newly built resistors and capacitors (if any).
+
+    Args:
+        state: The current state of the site.
+
+    Returns:
+        The convert page.
+    """
     content = [
         "Build an equivalent circuit",
         "Same number of parts and same total, wired the way you choose.",
@@ -291,6 +484,17 @@ def convert_page(state: State) -> Page:
 
 @route
 def convert_circuit(state: State, output_mode: str) -> Page:
+    """
+    Build new resistors and capacitors wired in the chosen mode that have
+    the same totals as the current circuit, and save them in the state.
+
+    Args:
+        state: The current state of the site.
+        output_mode: The wiring mode for the new circuit, "series" or "parallel".
+
+    Returns:
+        The convert page.
+    """
     if output_mode == "series":
         state.new_resistors = series_resistors(state.resistors, state.resistor_mode)
         state.new_capacitors = series_capacitors(state.capacitors, state.capacitor_mode)
@@ -302,6 +506,16 @@ def convert_circuit(state: State, output_mode: str) -> Page:
 
 @route
 def clear_circuit(state: State) -> Page:
+    """
+    Reset all resistors, capacitors, new circuit parts, totals, and the
+    message in the state.
+
+    Args:
+        state: The current state of the site.
+
+    Returns:
+        The home page.
+    """
     state.resistors = [] 
     state.capacitors = []
     state.new_resistors = []
