@@ -268,7 +268,7 @@ def index(state: State) -> Page:
     """
     return Page(state, [
         "Circuit Calculator:",
-        "Add resistors and capacitors, see to total resistance and capacitence, then build a new circuit!",
+        "Add resistors and capacitors, see the total resistance and capacitence, then build a new circuit!",
         Button("Resistors", resistor_page),
         Button("Capacitors", capacitor_page),
         Button("Results", results_page),
